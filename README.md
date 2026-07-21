@@ -31,21 +31,21 @@ npm run dev                  # http://localhost:3000
 
 ## Despliegue en Vercel
 
-1. **Base de datos** — en el panel de Vercel: *Storage → Create Database → Neon*
-   (o crea la base en neon.tech). Vercel añade `DATABASE_URL` al proyecto.
-2. **Repositorio** — sube esta carpeta a un repo de GitHub e impórtalo en Vercel
-   (*Add New → Project*). Framework detectado: Next.js.
-3. **Variables** — confirma que `DATABASE_URL` existe en *Settings → Environment
-   Variables* (usa la cadena **-pooler** de Neon).
-4. **Build** — automático: `prisma migrate deploy && next build` (definido en
-   `package.json`) aplica las migraciones en cada despliegue.
-5. **Datos iniciales (una sola vez)** — el catálogo necesita sembrarse. Desde tu
-   máquina, con el `.env` apuntando a la base de Neon:
-   ```bash
-   npm run db:seed
-   ```
-   > `db:seed` **borra y recrea** los datos de muestra; no lo ejecutes sobre una
-   > base con pedidos reales que quieras conservar.
+Todo es automático salvo dos pasos en el panel de Vercel:
+
+1. **Importa el repo** — *Add New → Project* → selecciona este repositorio de
+   GitHub. Framework detectado: Next.js.
+2. **Añade la base de datos** — pestaña *Storage → Create Database → Neon*
+   (Postgres) y conéctala al proyecto. Vercel inyecta `DATABASE_URL`
+   automáticamente; el secreto nunca sale del panel.
+3. **Deploy** — el build hace el resto por sí solo:
+   `prisma migrate deploy && tsx prisma/seed.ts && next build`
+   aplica el esquema y siembra el catálogo (~25 productos + 5 clientes).
+
+El seed es **idempotente**: solo puebla si la base está vacía, así que redeploys
+posteriores no tocan los datos ni los pedidos reales.
+
+Entra con el cliente demo `JOEL01` / `1234`.
 
 ## Clientes de prueba
 

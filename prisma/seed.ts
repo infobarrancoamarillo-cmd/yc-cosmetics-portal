@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { PrismaClient } from "../app/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 
@@ -67,11 +68,12 @@ const productos: P[] = [
 ];
 
 async function main() {
-  console.log("→ Limpiando datos previos…");
-  await prisma.itemPedido.deleteMany();
-  await prisma.pedido.deleteMany();
-  await prisma.cliente.deleteMany();
-  await prisma.producto.deleteMany();
+  // Idempotente: si ya hay catálogo, no re-sembramos (seguro en cada build/deploy).
+  const yaHay = await prisma.producto.count();
+  if (yaHay > 0) {
+    console.log(`✓ La base ya tiene ${yaHay} productos. Seed omitido.`);
+    return;
+  }
 
   console.log("→ Sembrando productos…");
   const creados = [];
