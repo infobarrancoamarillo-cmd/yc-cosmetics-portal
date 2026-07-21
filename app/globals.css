@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* Portal B2B — YC Cosmetics Group
+   Dirección visual: Aesop — cálido, calmado, premium. */
+
+@theme {
+  --color-crema: #f5f1ea;
+  --color-crema-alt: #efe9df;
+  --color-superficie: #fbf9f5;
+  --color-tinta: #26231e;
+  --color-tinta-suave: #4a453c;
+  --color-apagado: #8a8171;
+  --color-linea: #e2dbcd;
+  --color-acento: #9c6b4a;
+  --color-acento-hover: #855539;
+
+  --font-serif: var(--font-serif-src), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans-src), system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-crema);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-acento);
+  color: var(--color-crema);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-linea) transparent;
+}
